@@ -1,0 +1,250 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yurii Podavalenko — AI Telegram Bot Developer</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --green:#10b981; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .container { max-width:1060px; margin:0 auto; padding:0 20px; }
+    header { padding:22px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    .logo { font-weight:700; font-size:1.15rem; } .logo span { color:var(--accent); }
+    .header-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .lang-switch { display:inline-flex; background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+    .lang-btn { background:transparent; border:none; color:var(--muted); padding:6px 11px; font-size:0.82rem; font-weight:700; cursor:pointer; }
+    .lang-btn.active { background:var(--accent); color:#0b1120; }
+    .badge { display:inline-flex; align-items:center; gap:8px; background:rgba(16,185,129,0.12); color:var(--green); border:1px solid rgba(16,185,129,0.3); padding:6px 14px; border-radius:999px; font-size:0.83rem; font-weight:600; }
+    .dot { width:8px; height:8px; background:var(--green); border-radius:50%; }
+    .hero { padding:60px 0 44px; text-align:center; }
+    .hero h1 { font-size:clamp(1.9rem,4vw,2.9rem); line-height:1.2; margin-bottom:18px; color:#fff; }
+    .hero p { max-width:700px; margin:0 auto 28px; color:var(--muted); font-size:1.05rem; }
+    .cta-group { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:13px 26px; border-radius:10px; font-weight:600; text-decoration:none; font-size:0.95rem; text-align:center; }
+    .btn-primary { background:var(--accent); color:#0b1120; }
+    .btn-secondary { background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .stack { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:30px; }
+    .tag { background:var(--card); border:1px solid var(--border); padding:6px 14px; border-radius:8px; font-size:0.84rem; color:var(--muted); }
+    section { padding:40px 0; }
+    h2 { font-size:1.65rem; margin-bottom:10px; text-align:center; }
+    .sub { text-align:center; color:var(--muted); margin-bottom:30px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:22px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; }
+    .card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-bottom:1px solid var(--border); }
+    .pad { padding:24px; }
+    .card h3 { font-size:1.15rem; margin-bottom:10px; color:#fff; }
+    .card p { color:var(--muted); font-size:0.93rem; margin-bottom:16px; }
+    .price { font-size:1.4rem; font-weight:700; color:var(--accent); margin-bottom:12px; }
+    .card ul { list-style:none; margin-bottom:20px; color:#cbd5e1; font-size:0.9rem; }
+    .card ul li { margin-bottom:7px; padding-left:18px; position:relative; }
+    .card ul li::before { content:"✓"; position:absolute; left:0; color:var(--green); font-weight:bold; }
+    .demo-box { background:#0f172a; border:1px solid rgba(56,189,248,0.35); border-radius:16px; padding:32px; text-align:center; }
+    .demo-box code { background:#0b1120; padding:3px 8px; border-radius:6px; color:var(--accent); }
+    footer { border-top:1px solid var(--border); padding:28px 0; text-align:center; color:var(--muted); font-size:0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Yurii Podavalenko <span>// AI Bot Dev</span></div>
+      <div class="header-right">
+        <div class="badge"><span class="dot"></span> <span data-i18n="status">Available for Projects • Wrocław, Poland (CET)</span></div>
+        <div class="lang-switch">
+          <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
+          <button class="lang-btn" onclick="setLang('pl', this)">PL</button>
+          <button class="lang-btn" onclick="setLang('ru', this)">RU</button>
+          <button class="lang-btn" onclick="setLang('ua', this)">UA</button>
+        </div>
+      </div>
+    </header>
+    <div class="hero">
+      <h1 data-i18n="hero_title">24/7 AI Business Assistants &amp; Custom Telegram Bots</h1>
+      <p data-i18n="hero_desc">I build production-ready Telegram bots powered by Python, aiogram 3, Google Gemini AI, and PostgreSQL. Automate support, qualify leads, and update your price list in seconds without coding.</p>
+      <div class="cta-group">
+        <a href="https://t.me" target="_blank" class="btn btn-primary" data-i18n="cta_demo">🤖 Test Live AI Demo in Telegram</a>
+        <a href="#packages" class="btn btn-secondary" data-i18n="cta_prices">View Packages &amp; Pricing</a>
+      </div>
+      <div class="stack">
+        <span class="tag">Python 3.12</span><span class="tag">aiogram 3</span><span class="tag">Google Gemini AI</span>
+        <span class="tag">PostgreSQL</span><span class="tag">Redis Memory</span><span class="tag">Railway Cloud</span>
+      </div>
+    </div>
+
+    <section id="portfolio">
+      <h2 data-i18n="port_title">Featured Case Studies</h2>
+      <p class="sub" data-i18n="port_sub">Real production interfaces and live AI dialogues built on the aiogram 3 + Gemini stack.</p>
+      <div class="grid-2">
+        <div class="card">
+          <img src="case_en.jpg" alt="AI Customer Support Bot" />
+          <div class="pad">
+            <h3 data-i18n="w1_title">AI Customer Support &amp; Booking Assistant (EN)</h3>
+            <p data-i18n="w1_desc">Automated 24/7 consultation for clinics and studios. Answers pricing questions, remembers context via Redis, and books appointments.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="case_ru.jpg" alt="AI Consultant Admin Panel" />
+          <div class="pad">
+            <h3 data-i18n="w2_title">AI Sales Consultant + Built-in Admin Panel (RU/PL)</h3>
+            <p data-i18n="w2_desc">Turnkey solution with owner controls (/set_prompt) to update prices in 5 seconds, PostgreSQL database, and manager alerts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="demo-box">
+        <h2 data-i18n="demo_title">Interactive Live Demo: AI Business Concierge</h2>
+        <p class="sub" style="margin-bottom:16px;" data-i18n="demo_sub">Test how your customers will interact with your AI assistant right now in Telegram.</p>
+        <p style="color:#cbd5e1; max-width:680px; margin:0 auto 22px;" data-i18n="demo_steps">
+          1. Open <strong>@ai_biz_concierge_bot</strong> and send <code>/start</code>.<br/>
+          2. Ask about services, pricing, or booking — the AI remembers context.<br/>
+          3. Owners get <code>/admin</code> to update pricing rules anytime in one message.
+        </p>
+        <a href="https://t.me" target="_blank" class="btn btn-primary" data-i18n="demo_btn">Open @ai_biz_concierge_bot →</a>
+      </div>
+    </section>
+
+    <section id="packages">
+      <h2 data-i18n="pkg_title">Turnkey Development Packages</h2>
+      <p class="sub" data-i18n="pkg_sub">Zero monthly chatbot builder fees — you own 100% of the source code and cloud infrastructure.</p>
+      <div class="grid-3">
+        <div class="card pad">
+          <div>
+            <h3 data-i18n="p1_title">Starter AI Consultant</h3>
+            <div class="price">$120</div>
+            <p data-i18n="p1_desc">Ideal for small businesses, clinics, and studios to automate FAQ and inquiries.</p>
+            <ul>
+              <li data-i18n="p1_f1">24/7 AI answers based on your price list</li>
+              <li data-i18n="p1_f2">Context-aware chat memory (Redis)</li>
+              <li data-i18n="p1_f3">Multilingual support (EN / PL / RU / UA)</li>
+              <li data-i18n="p1_f4">Delivery in 2 days</li>
+            </ul>
+          </div>
+          <a href="https://t.me" target="_blank" class="btn btn-secondary" data-i18n="p1_btn">Request Starter</a>
+        </div>
+        <div class="card pad" style="border-color:var(--accent);">
+          <div>
+            <h3 data-i18n="p2_title">Business Pro + Admin Panel</h3>
+            <div class="price">$220</div>
+            <p data-i18n="p2_desc">Complete lead-generation assistant with database storage and owner controls.</p>
+            <ul>
+              <li data-i18n="p2_f1">Everything in Starter AI Consultant</li>
+              <li data-i18n="p2_f2">Built-in Telegram Admin Panel (/admin)</li>
+              <li data-i18n="p2_f3">Update prices &amp; rules without coding</li>
+              <li data-i18n="p2_f4">PostgreSQL database + Manager alerts</li>
+              <li data-i18n="p2_f5">Delivery in 3 days</li>
+            </ul>
+          </div>
+          <a href="https://t.me" target="_blank" class="btn btn-primary" data-i18n="p2_btn">Request Business Pro</a>
+        </div>
+        <div class="card pad">
+          <div>
+            <h3 data-i18n="p3_title">Enterprise Custom Bot</h3>
+            <div class="price">$350+</div>
+            <p data-i18n="p3_desc">Custom integrations, payments, booking workflows, and 24/7 cloud deployment.</p>
+            <ul>
+              <li data-i18n="p3_f1">Everything in Business Pro</li>
+              <li data-i18n="p3_f2">24/7 Cloud Deployment &amp; Monitoring</li>
+              <li data-i18n="p3_f3">CRM / Google Sheets / Payment API</li>
+              <li data-i18n="p3_f4">14 days post-launch technical support</li>
+              <li data-i18n="p3_f5">Delivery in 5 days</li>
+            </ul>
+          </div>
+          <a href="https://t.me" target="_blank" class="btn btn-secondary" data-i18n="p3_btn">Discuss Custom Project</a>
+        </div>
+      </div>
+    </section>
+    <footer><p>© 2026 Yurii Podavalenko • Python &amp; AI Telegram Bot Developer • Wrocław, Poland</p></footer>
+  </div>
+  <script>
+    const i18n = {
+      en: {
+        status: "Available for Projects • Wrocław, Poland (CET)",
+        hero_title: "24/7 AI Business Assistants &amp; Custom Telegram Bots",
+        hero_desc: "I build production-ready Telegram bots powered by Python, aiogram 3, Google Gemini AI, and PostgreSQL. Automate support, qualify leads, and update your price list in seconds without coding.",
+        cta_demo: "🤖 Test Live AI Demo in Telegram", cta_prices: "View Packages &amp; Pricing",
+        port_title: "Featured Case Studies", port_sub: "Real production interfaces and live AI dialogues built on the aiogram 3 + Gemini stack.",
+        w1_title: "AI Customer Support &amp; Booking Assistant (EN)", w1_desc: "Automated 24/7 consultation for clinics and studios. Answers pricing questions, remembers context via Redis, and books appointments.",
+        w2_title: "AI Sales Consultant + Built-in Admin Panel (RU/PL)", w2_desc: "Turnkey solution with owner controls (/set_prompt) to update prices in 5 seconds, PostgreSQL database, and manager alerts.",
+        demo_title: "Interactive Live Demo: AI Business Concierge", demo_sub: "Test how your customers will interact with your AI assistant right now in Telegram.",
+        demo_steps: "1. Open <strong>@ai_biz_concierge_bot</strong> and send <code>/start</code>.<br/>2. Ask about services, pricing, or booking — the AI remembers context.<br/>3. Owners get <code>/admin</code> to update pricing rules anytime in one message.",
+        demo_btn: "Open @ai_biz_concierge_bot →",
+        pkg_title: "Turnkey Development Packages", pkg_sub: "Zero monthly chatbot builder fees — you own 100% of the source code and cloud infrastructure.",
+        p1_title: "Starter AI Consultant", p1_desc: "Ideal for small businesses, clinics, and studios to automate FAQ and inquiries.",
+        p1_f1: "24/7 AI answers based on your price list", p1_f2: "Context-aware chat memory (Redis)", p1_f3: "Multilingual support (EN / PL / RU / UA)", p1_f4: "Delivery in 2 days", p1_btn: "Request Starter",
+        p2_title: "Business Pro + Admin Panel", p2_desc: "Complete lead-generation assistant with database storage and owner controls.",
+        p2_f1: "Everything in Starter AI Consultant", p2_f2: "Built-in Telegram Admin Panel (/admin)", p2_f3: "Update prices &amp; rules without coding", p2_f4: "PostgreSQL database + Manager alerts", p2_f5: "Delivery in 3 days", p2_btn: "Request Business Pro",
+        p3_title: "Enterprise Custom Bot", p3_desc: "Custom integrations, payments, booking workflows, and 24/7 cloud deployment.",
+        p3_f1: "Everything in Business Pro", p3_f2: "24/7 Cloud Deployment &amp; Monitoring", p3_f3: "CRM / Google Sheets / Payment API", p3_f4: "14 days post-launch technical support", p3_f5: "Delivery in 5 days", p3_btn: "Discuss Custom Project"
+      },
+      pl: {
+        status: "Dostępny do projektów • Wrocław, Polska (CET)",
+        hero_title: "Asystenci AI 24/7 i Dedykowane Boty Telegram dla Biznesu",
+        hero_desc: "Tworzę niezawodne boty Telegram w Python, aiogram 3, Google Gemini AI i PostgreSQL. Zautomatyzuj obsługę klienta, zbieraj leady i zmieniaj cennik w kilka sekund bez kodowania.",
+        cta_demo: "🤖 Przetestuj Demo AI w Telegramie", cta_prices: "Zobacz Pakiety i Cennik",
+        port_title: "Przykłady Realizacji (Portfolio)", port_sub: "Rzeczywiste interfejsy i dialogi AI stworzone w technologii aiogram 3 + Google Gemini.",
+        w1_title: "Asystent AI Obsługi Klienta i Rezerwacji (EN)", w1_desc: "Automatyczne konsultacje 24/7 dla klinik i studiów. Odpowiada na pytania o cennik, pamięta kontekst rozmowy (Redis) i zapisuje klientów.",
+        w2_title: "Konsultant AI + Panel Administratora (RU/PL)", w2_desc: "Kompleksowe wdrożenie z panelem właściciela (/set_prompt) do szybkiej zmiany cen, bazą klientów PostgreSQL i powiadomieniami dla menedżera.",
+        demo_title: "Interaktywne Demo: AI Business Concierge", demo_sub: "Sprawdź na żywo w Telegramie, jak asystent AI będzie rozmawiał z Twoimi klientami.",
+        demo_steps: "1. Otwórz <strong>@ai_biz_concierge_bot</strong> i wyślij <code>/start</code>.<br/>2. Zapytaj o usługi, ceny lub rezerwację — AI pamięta kontekst rozmowy.<br/>3. Właściciel otrzymuje panel <code>/admin</code> do zmiany cennika jedną wiadomością.",
+        demo_btn: "Otwórz @ai_biz_concierge_bot →",
+        pkg_title: "Pakiety Wdrożeniowe Pod Klucz", pkg_sub: "Brak miesięcznego abonamentu za kreatory — otrzymujesz 100% kodu źródłowego na własność.",
+        p1_title: "Starter AI Konsultant", p1_desc: "Idealny dla małych firm, gabinetów i studiów chcących zautomatyzować odpowiedzi.",
+        p1_f1: "Odpowiedzi AI 24/7 na podstawie cennika", p1_f2: "Pamięć kontekstu rozmowy (Redis)", p1_f3: "Obsługa wielu języków (PL / EN / UA / RU)", p1_f4: "Realizacja w 2 dni", p1_btn: "Zamów Starter",
+        p2_title: "Business Pro + Panel Admina", p2_desc: "Kompletny asystent sprzedażowy z bazą danych i panelem zarządzania w Telegramie.",
+        p2_f1: "Wszystko z pakietu Starter AI Konsultant", p2_f2: "Wbudowany Panel Admina (/admin)", p2_f3: "Zmiana cen i instrukcji bez kodowania", p2_f4: "Baza klientów PostgreSQL + Alerty o leadach", p2_f5: "Realizacja w 3 dni", p2_btn: "Zamów Business Pro",
+        p3_title: "Enterprise Dedykowany Bot", p3_desc: "Indywidualne integracje API, płatności, rezerwacje oraz wdrożenie w chmurze 24/7.",
+        p3_f1: "Wszystko z pakietu Business Pro", p3_f2: "Wdrożenie w chmurze 24/7 i monitoring", p3_f3: "Integracja CRM / Google Sheets / Płatności", p3_f4: "14 dni wsparcia technicznego po starcie", p3_f5: "Realizacja w 5 dni", p3_btn: "Omów Projekt"
+      },
+      ru: {
+        status: "Свободен для заказов • Вроцлав, Польша (CET)",
+        hero_title: "ИИ-ассистенты 24/7 и Telegram-боты для бизнеса под ключ",
+        hero_desc: "Разрабатываю надёжных Telegram-ботов на стеке Python, aiogram 3, Google Gemini AI и PostgreSQL. Автоматизируйте консультации, сбор заявок и меняйте прайс за 5 секунд без программирования.",
+        cta_demo: "🤖 Протестировать ИИ-бота в Telegram", cta_prices: "Пакеты и стоимость",
+        port_title: "Примеры реализованных решений", port_sub: "Реальные интерфейсы и живые диалоги нейросети на стеке aiogram 3 + Google Gemini.",
+        w1_title: "ИИ-консультант поддержки и записи клиентов (EN)", w1_desc: "Круглосуточная автоматизация ответов для клиник и студий. Консультирует по услугам, помнит контекст диалога (Redis) и записывает клиентов.",
+        w2_title: "ИИ-продажник + Встроенная админ-панель (RU/PL)", w2_desc: "Готовое коробочное решение с управлением для владельца (/set_prompt) для смены цен одной командой, базой в PostgreSQL и уведомлениями менеджеру.",
+        demo_title: "Живой демо-стенд: AI Business Concierge", demo_sub: "Проверьте прямо сейчас в Telegram, как ИИ-консультант будет общаться с вашими клиентами.",
+        demo_steps: "1. Откройте <strong>@ai_biz_concierge_bot</strong> и нажмите <code>/start</code>.<br/>2. Задайте вопросы по услугам, ценам или записи — ИИ помнит контекст.<br/>3. Владелец получает панель <code>/admin</code> для обновления прайса одним сообщением.",
+        demo_btn: "Открыть @ai_biz_concierge_bot →",
+        pkg_title: "Пакеты разработки под ключ", pkg_sub: "Без ежемесячной абонплаты за конструкторы — 100% исходного кода и облака принадлежат вам.",
+        p1_title: "Starter ИИ-консультант", p1_desc: "Подходит для малого бизнеса, клиник и студий для автоматизации частых вопросов.",
+        p1_f1: "Ответы ИИ 24/7 строго по вашему прайсу", p1_f2: "Память контекста диалога (Redis)", p1_f3: "Мультиязычность (RU / UA / PL / EN)", p1_f4: "Срок разработки — 2 дня", p1_btn: "Заказать Starter",
+        p2_title: "Business Pro + Админ-панель", p2_desc: "Полноценный ИИ-ассистент для генерации заявок с базой клиентов и панелью владельца.",
+        p2_f1: "Всё из пакета Starter ИИ-консультант", p2_f2: "Встроенная админ-панель в Telegram (/admin)", p2_f3: "Обновление цен и правил без кода", p2_f4: "База клиентов PostgreSQL + Уведомления о заявках", p2_f5: "Срок разработки — 3 дня", p2_btn: "Заказать Business Pro",
+        p3_title: "Enterprise Индивидуальный бот", p3_desc: "Сложные интеграции, онлайн-оплаты, запись клиентов и облачный деплой 24/7.",
+        p3_f1: "Всё из пакета Business Pro", p3_f2: "Развёртывание в облаке 24/7 и мониторинг", p3_f3: "Интеграция с CRM / Google Таблицами / Оплатами", p3_f4: "14 дней технической поддержки после запуска", p3_f5: "Срок разработки — 5 дней", p3_btn: "Обсудить проект"
+      },
+      ua: {
+        status: "Вільний для замовлень • Вроцлав, Польща (CET)",
+        hero_title: "ШІ-асистенти 24/7 та Telegram-боти для бізнесу під ключ",
+        hero_desc: "Розробляю надійних Telegram-ботів на сучасному стеку Python, aiogram 3, Google Gemini AI та PostgreSQL. Автоматизуйте консультації, збір заявок та оновлюйте прайс за 5 секунд без програмування.",
+        cta_demo: "🤖 Протестувати ШІ-бота в Telegram", cta_prices: "Пакети та вартість",
+        port_title: "Приклади реалізованих рішень", port_sub: "Реальні інтерфейси та живі діалоги нейромережі на стеку aiogram 3 + Google Gemini.",
+        w1_title: "ШІ-консультант підтримки та запису клієнтів (EN)", w1_desc: "Цілодобова автоматизація відповідей для клінік та студій. Консультує щодо послуг, пам'ятає контекст діалогу (Redis) та записує клієнтів.",
+        w2_title: "ШІ-менеджер + Вбудована адмін-панель (RU/PL)", w2_desc: "Готове рішення з керуванням для власника (/set_prompt) для зміни цін однією командою, базою в PostgreSQL та сповіщеннями менеджеру.",
+        demo_title: "Живий демо-стенд: AI Business Concierge", demo_sub: "Перевірте просто зараз у Telegram, як ШІ-консультант спілкуватиметься з вашими клієнтами.",
+        demo_steps: "1. Відкрийте <strong>@ai_biz_concierge_bot</strong> та натисніть <code>/start</code>.<br/>2. Поставте запитання щодо послуг, цін або запису — ШІ пам'ятає контекст.<br/>3. Власник отримує панель <code>/admin</code> для оновлення прайсу одним повідомленням.",
+        demo_btn: "Відкрити @ai_biz_concierge_bot →",
+        pkg_title: "Пакети розробки під ключ", pkg_sub: "Без щомісячної абонплати за конструктори — 100% вихідного коду та хмари належать вам.",
+        p1_title: "Starter ШІ-консультант", p1_desc: "Ідеально підходить для малого бізнесу, клінік та студій для автоматизації частих запитань.",
+        p1_f1: "Відповіді ШІ 24/7 суворо за вашим прайсом", p1_f2: "Пам'ять контексту діалогу (Redis)", p1_f3: "Мультимовність (UA / PL / EN / RU)", p1_f4: "Термін розробки — 2 дні", p1_btn: "Замовити Starter",
+        p2_title: "Business Pro + Адмін-панель", p2_desc: "Повноцінний ШІ-асистент для генерації заявок із базою клієнтів та панеллю власника.",
+        p2_f1: "Усе з пакета Starter ШІ-консультант", p2_f2: "Вбудована адмін-панель у Telegram (/admin)", p2_f3: "Оновлення цін та правил без коду", p2_f4: "База клієнтів PostgreSQL + Сповіщення про заявки", p2_f5: "Термін розробки — 3 дні", p2_btn: "Замовити Business Pro",
+        p3_title: "Enterprise Індивідуальний бот", p3_desc: "Складні інтеграції, онлайн-оплати, запис клієнтів та хмарний деплой 24/7.",
+        p3_f1: "Усе з пакета Business Pro", p3_f2: "Розгортання у хмарі 24/7 та моніторинг", p3_f3: "Інтеграція з CRM / Google Таблицями / Оплатами", p3_f4: "14 днів технічної підтримки після запуску", p3_f5: "Термін розробки — 5 днів", p3_btn: "Обговорити проєкт"
+      }
+    };
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) el.innerHTML = i18n[lang][key];
+      });
+    }
+  </script>
+</body>
+</html>
